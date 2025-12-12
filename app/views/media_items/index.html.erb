@@ -1,0 +1,130 @@
+<div style="max-width: 1200px; margin: 0 auto; padding: 20px;">
+
+  <div style="display: flex; gap: 20px; margin-bottom: 30px; flex-wrap: wrap;">
+    <div style="flex: 1; background: white; padding: 20px; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); display: flex; align-items: center; gap: 15px;">
+      <div style="font-size: 30px; background: #eef2ff; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; border-radius: 50%;">🎬</div>
+      <div>
+        <h3 style="margin: 0; color: #636e72; font-size: 14px; font-weight: 500;">Filmes Vistos</h3>
+        <p style="margin: 0; font-size: 24px; font-weight: 700; color: #2d3436;"><%= @total_movies %></p>
+      </div>
+    </div>
+
+    <div style="flex: 1; background: white; padding: 20px; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); display: flex; align-items: center; gap: 15px;">
+      <div style="font-size: 30px; background: #fff0f6; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; border-radius: 50%;">📺</div>
+      <div>
+        <h3 style="margin: 0; color: #636e72; font-size: 14px; font-weight: 500;">Séries Vistas</h3>
+        <p style="margin: 0; font-size: 24px; font-weight: 700; color: #2d3436;"><%= @total_series %></p>
+      </div>
+    </div>
+
+    <div style="flex: 1; background: white; padding: 20px; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); display: flex; align-items: center; gap: 15px;">
+      <div style="font-size: 30px; background: #fff9db; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; border-radius: 50%;">⭐</div>
+      <div>
+        <h3 style="margin: 0; color: #636e72; font-size: 14px; font-weight: 500;">Nota Média</h3>
+        <p style="margin: 0; font-size: 24px; font-weight: 700; color: #2d3436;"><%= @avg_rating > 0 ? @avg_rating : "-" %></p>
+      </div>
+    </div>
+  </div>
+
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+    <div>
+      <h1 style="margin: 0; color: #333; font-size: 28px;">Meu Diário</h1>
+      <p style="margin: 5px 0 0; color: #666;">Organize suas séries e filmes.</p>
+    </div>
+    <%= link_to "+ Adicionar Mídia", root_path, style: "background: #6c5ce7; color: white; padding: 12px 24px; text-decoration: none; border-radius: 30px; font-weight: bold; box-shadow: 0 4px 6px rgba(108, 92, 231, 0.2);" %>
+  </div>
+
+  <% quero_ver = @media_items.select { |i| i.status == "Quero Ver" } %>
+  <% ja_consumido = @media_items.select { |i| i.status != "Quero Ver" } %>
+
+  <div style="background: #f8f9fa; padding: 20px; border-radius: 16px; margin-bottom: 40px;">
+    <h2 style="color: #6c5ce7; margin-top: 0; display: flex; align-items: center; gap: 10px;">
+      <span></span> Para Assistir (<%= quero_ver.count %>)
+    </h2>
+    
+    <% if quero_ver.any? %>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 20px;">
+        <% quero_ver.each do |item| %>
+          <div style="background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.05); transition: transform 0.2s; position: relative;">
+            
+            <%= link_to media_item_path(item), style: "text-decoration: none; color: inherit;" do %>
+              <div style="height: 240px; overflow: hidden; position: relative;">
+                <% if item.poster_url.present? %>
+                  <img src="<%= item.poster_url %>" style="width: 100%; height: 100%; object-fit: cover;">
+                <% else %>
+                  <div style="width: 100%; height: 100%; background: #dfe6e9; display: flex; align-items: center; justify-content: center; color: #b2bec3;">Sem Capa</div>
+                <% end %>
+                <div style="position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.6); color: white; padding: 4px 8px; border-radius: 4px; font-size: 10px; text-transform: uppercase; font-weight: bold;">
+                  <%= item.media_type %>
+                </div>
+              </div>
+
+              <div style="padding: 12px;">
+                <h3 style="margin: 0; font-size: 14px; color: #2d3436; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="<%= item.title %>"><%= item.title %></h3>
+                <p style="font-size: 11px; color: #636e72; margin-top: 4px;">Adicionado em <%= item.created_at.strftime("%d/%m") %></p>
+              </div>
+            <% end %>
+
+            <div style="padding: 0 12px 12px;">
+              <%= button_to "Marcar como Visto", mark_as_watched_media_item_path(item), method: :patch, style: "width: 100%; background: #e17055; color: white; border: none; padding: 8px; border-radius: 6px; font-size: 12px; cursor: pointer; font-weight: 600;" %>
+            </div>
+
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <div style="text-align: center; color: #b2bec3; padding: 20px;">
+        <p>Sua lista de desejos está vazia.</p>
+      </div>
+    <% end %>
+  </div>
+
+  <div>
+    <h2 style="color: #2d3436; border-bottom: 2px solid #eee; padding-bottom: 10px; margin-bottom: 20px;">
+      <span></span> Histórico / Já Assistidos
+    </h2>
+
+    <% if ja_consumido.any? %>
+      <div style="display: flex; flex-direction: column; gap: 15px;">
+        <% ja_consumido.each do |item| %>
+          <%= link_to media_item_path(item), style: "text-decoration: none; color: inherit;" do %>
+            <div style="display: flex; background: white; border: 1px solid #eee; border-radius: 12px; overflow: hidden; padding: 15px; align-items: flex-start; gap: 20px; transition: box-shadow 0.2s;">
+              
+              <div style="flex-shrink: 0; width: 80px; height: 120px; border-radius: 8px; overflow: hidden;">
+                <% if item.poster_url.present? %>
+                  <img src="<%= item.poster_url %>" style="width: 100%; height: 100%; object-fit: cover;">
+                <% else %>
+                  <div style="width: 100%; height: 100%; background: #eee;"></div>
+                <% end %>
+              </div>
+
+              <div style="flex-grow: 1;">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                  <div>
+                    <h3 style="margin: 0 0 5px 0; font-size: 18px; color: #2d3436;"><%= item.title %></h3>
+                    <span style="background: #dfe6e9; color: #636e72; padding: 2px 8px; border-radius: 10px; font-size: 11px;"><%= item.media_type %></span>
+                    <span style="background: #a29bfe; color: white; padding: 2px 8px; border-radius: 10px; font-size: 11px; margin-left: 5px;"><%= item.status %></span>
+                  </div>
+                  
+                  <% if item.rating %>
+                    <div style="color: #fdcb6e; font-size: 20px; letter-spacing: 2px;">
+                      <%= "★" * item.rating %><span style="color: #dfe6e9;"><%= "★" * (5 - item.rating) %></span>
+                    </div>
+                  <% end %>
+                </div>
+
+                <% if item.notes.present? %>
+                  <div style="background: #fff9ed; border-left: 3px solid #fdcb6e; padding: 10px; margin-top: 10px; border-radius: 0 4px 4px 0;">
+                    <p style="margin: 0; font-size: 14px; color: #555; font-style: italic;">"<%= item.notes %>"</p>
+                  </div>
+                <% end %>
+              </div>
+            </div>
+          <% end %>
+        <% end %>
+      </div>
+    <% else %>
+      <p style="color: #636e72;">Histórico vazio.</p>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,37 @@
+<div style="min-height: 80vh; display: flex; align-items: center; justify-content: center; padding: 20px;">
+  <div style="background: white; width: 100%; max-width: 400px; padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05);">
+    
+    <div style="text-align: center; margin-bottom: 30px;">
+      <h2 style="margin: 0; color: #2d3436; font-size: 24px;">Criar Conta</h2>
+      <p style="color: #636e72; margin: 10px 0 0; font-size: 14px;">Comece seu diário de mídia hoje.</p>
+    </div>
+
+    <%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
+      
+      <%= render "devise/shared/error_messages", resource: resource %>
+
+      <div style="margin-bottom: 20px;">
+        <%= f.label :email, "E-mail", style: "display: block; font-size: 13px; font-weight: 600; color: #636e72; margin-bottom: 8px;" %>
+        <%= f.email_field :email, autofocus: true, autocomplete: "email", style: "width: 100%; padding: 12px; border: 2px solid #f1f2f6; border-radius: 8px; font-size: 15px; outline: none;" %>
+      </div>
+
+      <div style="margin-bottom: 20px;">
+        <%= f.label :password, "Senha", style: "display: block; font-size: 13px; font-weight: 600; color: #636e72; margin-bottom: 8px;" %>
+        <%= f.password_field :password, autocomplete: "new-password", placeholder: (@minimum_password_length ? "#{@minimum_password_length} caracteres mínimo" : ""), style: "width: 100%; padding: 12px; border: 2px solid #f1f2f6; border-radius: 8px; font-size: 15px; outline: none;" %>
+      </div>
+
+      <div style="margin-bottom: 20px;">
+        <%= f.label :password_confirmation, "Confirmar Senha", style: "display: block; font-size: 13px; font-weight: 600; color: #636e72; margin-bottom: 8px;" %>
+        <%= f.password_field :password_confirmation, autocomplete: "new-password", style: "width: 100%; padding: 12px; border: 2px solid #f1f2f6; border-radius: 8px; font-size: 15px; outline: none;" %>
+      </div>
+
+      <div>
+        <%= f.submit "Cadastrar", style: "width: 100%; background: #6c5ce7; color: white; padding: 12px; border: none; border-radius: 8px; font-weight: 600; font-size: 16px; cursor: pointer;" %>
+      </div>
+    <% end %>
+
+    <div style="margin-top: 20px; text-align: center; font-size: 13px;">
+      <%= render "devise/shared/links" %>
+    </div>
+  </div>
+</div>

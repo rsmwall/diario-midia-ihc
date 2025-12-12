@@ -1,0 +1,69 @@
+<div style="max-width: 1200px; margin: 0 auto; padding: 40px 20px;">
+  
+  <div style="margin-bottom: 30px; display: flex; align-items: center; justify-content: space-between;">
+    <h2 style="font-size: 24px; color: #2d3436; margin: 0;">Resultados para "<%= @query %>"</h2>
+    <%= link_to "← Nova Busca", root_path, style: "color: #636e72; text-decoration: none; font-weight: 500;" %>
+  </div>
+
+  <% if @media_list.any? %>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 25px;">
+      <% @media_list.each do |item| %>
+        
+        <% 
+           if item["media_type"] == "movie"
+             title = item["title"]
+             date = item["release_date"]
+             tipo_formatado = "Filme"
+           else
+             title = item["name"]
+             date = item["first_air_date"]
+             tipo_formatado = "Série"
+           end
+           
+           overview = item["overview"]
+           year = date.to_s[0..3]
+           
+           poster_link = item["poster_path"] ? "https://image.tmdb.org/t/p/w300#{item['poster_path']}" : nil
+           backdrop_link = item["backdrop_path"] ? "https://image.tmdb.org/t/p/w780#{item['backdrop_path']}" : nil
+        %>
+
+        <div style="background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: transform 0.2s; display: flex; flex-direction: column;">
+          
+          <div style="height: 160px; overflow: hidden; position: relative; background: #2d3436;">
+            <% if backdrop_link %>
+              <img src="<%= backdrop_link %>" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.8;">
+            <% end %>
+            <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: 10px; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);">
+              <h3 style="color: white; margin: 0; font-size: 16px; text-shadow: 0 2px 4px rgba(0,0,0,0.5);"><%= title %></h3>
+              <p style="color: #dfe6e9; font-size: 12px; margin: 0;"><%= year %> • <%= tipo_formatado %></p>
+            </div>
+          </div>
+
+          <div style="padding: 15px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between;">
+            
+            <p style="font-size: 13px; color: #636e72; line-height: 1.5; margin-bottom: 15px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">
+              <%= overview.present? ? overview : "Sem sinopse disponível." %>
+            </p>
+            
+            <%= link_to new_media_item_path(
+                  title: title, 
+                  poster_url: poster_link, 
+                  media_type: tipo_formatado,
+                  overview: overview,          
+                  release_date: date,          
+                  backdrop_url: backdrop_link  
+                ), 
+                class: "btn-add",
+                style: "display: block; width: 100%; background: #6c5ce7; color: white; text-align: center; padding: 10px; text-decoration: none; border-radius: 8px; font-size: 13px; font-weight: 600;" do %>
+              + Adicionar ao Diário
+            <% end %>
+          </div>
+        
+        </div>
+
+      <% end %>
+    </div>
+  <% else %>
+    <p>Nenhum resultado encontrado.</p>
+  <% end %>
+</div>

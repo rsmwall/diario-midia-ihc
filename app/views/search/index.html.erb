@@ -1,0 +1,30 @@
+<div style="min-height: 80vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center;">
+  
+  <div style="margin-bottom: 40px;">
+    <span style="font-size: 60px; display: block; margin-bottom: 20px;">🎬 📚 🎮</span>
+    <h1 style="font-size: 42px; color: #2d3436; margin: 0 0 10px 0; letter-spacing: -1px;">O que você vai curtir hoje?</h1>
+    <p style="color: #636e72; font-size: 18px; max-width: 600px; margin: 0 auto; line-height: 1.6;">
+      Pesquise filmes e séries para adicionar ao seu diário pessoal. Organize o que já viu e o que quer ver.
+    </p>
+  </div>
+
+  <div style="background: white; padding: 10px; border-radius: 50px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); width: 100%; max-width: 600px; display: flex; align-items: center;">
+    <%= form_with url: search_results_path, method: :get, local: true, style: "width: 100%; display: flex;" do |form| %>
+      
+      <span style="padding-left: 25px; font-size: 20px; color: #b2bec3;">🔍</span>
+      
+      <%= form.text_field :query, placeholder: "Digite o nome de um filme ou série...", style: "flex-grow: 1; border: none; padding: 15px 20px; font-size: 16px; outline: none; border-radius: 30px; font-family: 'Inter', sans-serif;" %>
+      
+      <%= form.submit "Pesquisar", style: "background: #6c5ce7; color: white; border: none; padding: 12px 30px; border-radius: 30px; font-weight: 600; font-size: 16px; cursor: pointer; margin-right: 5px; transition: background 0.2s;" %>
+    
+    <% end %>
+  </div>
+
+  <div style="margin-top: 40px; display: flex; gap: 15px; color: #b2bec3; font-size: 13px;">
+    <span>Exemplos:</span>
+    <span style="color: #6c5ce7; background: #eef2ff; padding: 4px 12px; border-radius: 12px;">Interestelar</span>
+    <span style="color: #6c5ce7; background: #eef2ff; padding: 4px 12px; border-radius: 12px;">Breaking Bad</span>
+    <span style="color: #6c5ce7; background: #eef2ff; padding: 4px 12px; border-radius: 12px;">The Office</span>
+  </div>
+
+</div>
